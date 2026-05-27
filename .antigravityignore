@@ -1,0 +1,17 @@
+# Ignore heavy dependencies and builds
+node_modules/
+.next/
+dist/
+build/
+.supabase/
+
+# Ignore media assets and locks
+*.png
+*.jpg
+*.svg
+package-lock.json
+bun.lockb
+yarn.lock
+
+# Prevent indexing large database dumps
+*.sql

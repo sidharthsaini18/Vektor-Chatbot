@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vektor Integration Sandbox</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f3f4f6;
+      color: #111827;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      max-width: 500px;
+      border: 1px solid #e5e7eb;
+    }
+
+    h1 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    p {
+      color: #4b5563;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    button {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+      transition: all 0.2s;
+    }
+
+    button:hover {
+      background: #4338ca;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Vektor Integration Sandbox</h1>
+    <p>This is a local sandbox showcasing our isolated, plug-and-play chatbot widget rendering within a sandboxed
+      iframe. Click below to simulate user handoff.</p>
+    <button onclick="simulateAuth()">Simulate Logged-In User Handoff</button>
+  </div>
+
+  <script>
+    function simulateAuth() {
+      // Simulate passing a JWT to the iframe
+      if (window.VektorChat) {
+        window.VektorChat.setToken("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c");
+        alert("Success! Secure JWT token sent to the Vektor widget.");
+      } else {
+        alert("Widget loader not initialized yet.");
+      }
+    }
+  </script>
+
+  <!-- Embed Widget Loader -->
+  <script async data-widget-id="test-widget-key"
+    data-api-url="https://mgedomllkkdbkkkruhhr.supabase.co/functions/v1/chat" data-widget-url="http://localhost:3000"
+    src="./dist/loader.js"></script>
+</body>
+
+</html>
